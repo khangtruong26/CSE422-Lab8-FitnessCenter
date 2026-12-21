@@ -1,0 +1,42 @@
+@model IReadOnlyList<BookingSummary>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Bookings</h2>
+    <a asp-action="Create" class="btn btn-primary">Book a Class</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Class</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.MemberCode - @b.MemberName</td>
+                <td>@b.ClassName</td>
+                <td>@b.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@b.EndTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@b.Status</td>
+                <td>
+                    @if (b.Status == "Confirmed")
+                    {
+                        <form asp-action="Cancel" asp-route-id="@b.BookingId" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

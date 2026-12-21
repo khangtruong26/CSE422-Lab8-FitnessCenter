@@ -1,0 +1,20 @@
+@model BookClassViewModel
+@{
+    ViewData["Title"] = "Book a Class";
+}
+
+<h2>Book a Class</h2>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="MemberId" class="form-label">Member</label>
+        <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClassId" class="form-label">Class</label>
+        <select asp-for="ClassId" asp-items="ViewBag.Classes" class="form-select"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Book</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

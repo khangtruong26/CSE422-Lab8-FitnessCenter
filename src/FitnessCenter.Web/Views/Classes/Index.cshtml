@@ -1,0 +1,60 @@
+@model IReadOnlyList<FitnessClass>
+@{
+    ViewData["Title"] = "Classes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Fitness Classes</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Class</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="trainerName" value="@ViewBag.TrainerName" class="form-control" placeholder="Filter by trainer..." />
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="date" value="@ViewBag.Date" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Trainer</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Capacity</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Title</td>
+                <td>@c.TrainerName</td>
+                <td>@c.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@c.EndTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@c.Capacity</td>
+                <td>@(c.IsCancelled ? "Cancelled" : "Active")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Edit</a>
+                    @if (!c.IsCancelled)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@c.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-secondary">Cancel Class</button>
+                        </form>
+                    }
+                    <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
